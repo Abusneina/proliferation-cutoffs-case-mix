@@ -119,6 +119,12 @@ Revision for *Cancer Epidemiology*: "Case mix and agreement-optimized proliferat
 - Figures: `code/s32_figures_revision.py` (Figures 1 and 3; Figures 2 and 4 are the former Figures 4 and 3 flattened to RGB). Online Resources 1, 2 and 4: `code/s33_online_resources_revision.py`.
 - Manuscript source: `manuscript/content_ce.py`, `manuscript/build_ce.py`, `manuscript/build_ce.js`.
 
+## Release 2.3 (3 December 2026)
+Amendment 14, registered at https://osf.io/6dxpj before its run (posted in osf.io/cwkd9 at 14:06 and registered at 14:09 UTC+2; posting record `protocol/2026-12-03_1422_POSTING-RECORD_AMENDMENT-14.txt`).
+- Script: `code/s38_amendment14.py` (SHA-256 dd0b22e50b59961dec44b498fc8aaf4306b975f959137a7864d0333f1d9ca96e), imports `s34` unchanged. Run: `python3 -I code/s38_amendment14.py`. Outputs `results/A14_*`; results record `results/2026-12-03_1426_AMENDMENT-14_RESULTS.md`.
+- Analyses: a label-shift fit test (Kolmogorov-Smirnov distance to the source mixture at the EM share, bootstrap p) within cohorts and between SCAN-B subgroups (D1); the relabeling range against two-threshold bands of equal width (D2).
+- Figures: `code/s35_figures_v4.py` now uses the Nature Publishing Group palette.
+
 ## Release 2.2 (3 December 2026)
 Amendment 13, registered at https://osf.io/54ncq before its run (posted in osf.io/cwkd9 at 12:42 and registered at 12:48 UTC+2; posting record `protocol/2026-12-03_1249_POSTING-RECORD_AMENDMENT-13.txt`).
 - Script: `code/s34_amendment13.py` (SHA-256 56bfa28c9a153b31bfd37bbbd5db76493bc298589349478c87a9f871943890d8), imports `s27` unchanged. Run: `python3 -I code/s34_amendment13.py <GSE81538_series_matrix.txt.gz>` (add `--selftest` or `--dryrun` for the code checks). Outputs `results/A13_*`; results record `results/2026-12-03_1252_AMENDMENT-13_RESULTS.md`.
