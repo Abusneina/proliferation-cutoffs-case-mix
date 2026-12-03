@@ -119,6 +119,9 @@ Revision for *Cancer Epidemiology*: "Case mix and agreement-optimized proliferat
 - Figures: `code/s32_figures_revision.py` (Figures 1 and 3; Figures 2 and 4 are the former Figures 4 and 3 flattened to RGB). Online Resources 1, 2 and 4: `code/s33_online_resources_revision.py`.
 - Manuscript source: `manuscript/content_ce.py`, `manuscript/build_ce.py`, `manuscript/build_ce.js`.
 
+## Release 2.5 (3 December 2026)
+- Figures: `code/s35_figures_v4.py` draws the Figure 5 bars in NPG tones with hatching (previously grey). No analysis changed.
+
 ## Release 2.4 (3 December 2026)
 Post hoc sensitivity analyses PH6 to PH9 (not registered; plan `posthoc/2026-12-03_2015_POSTHOC-6-9_PLAN.md` committed before the run, results `posthoc/2026-12-03_2020_POSTHOC-6-9_RESULTS.md`).
 - Script: `posthoc/ph6_9_v42_sensitivity.py` (seed 20261204). Run: `python3 -I posthoc/ph6_9_v42_sensitivity.py`.
