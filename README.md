@@ -118,3 +118,9 @@ Revision for *Cancer Epidemiology*: "Case mix and agreement-optimized proliferat
 - Post hoc: `posthoc/ph5_size_subgroup_score_means.py` (score means by subtype and tumor-size subgroup in SCAN-B).
 - Figures: `code/s32_figures_revision.py` (Figures 1 and 3; Figures 2 and 4 are the former Figures 4 and 3 flattened to RGB). Online Resources 1, 2 and 4: `code/s33_online_resources_revision.py`.
 - Manuscript source: `manuscript/content_ce.py`, `manuscript/build_ce.py`, `manuscript/build_ce.js`.
+
+## Release 2.2 (3 December 2026)
+Amendment 13, registered at https://osf.io/54ncq before its run (posted in osf.io/cwkd9 at 12:42 and registered at 12:48 UTC+2; posting record `protocol/2026-12-03_1249_POSTING-RECORD_AMENDMENT-13.txt`).
+- Script: `code/s34_amendment13.py` (SHA-256 56bfa28c9a153b31bfd37bbbd5db76493bc298589349478c87a9f871943890d8), imports `s27` unchanged. Run: `python3 -I code/s34_amendment13.py <GSE81538_series_matrix.txt.gz>` (add `--selftest` or `--dryrun` for the code checks). Outputs `results/A13_*`; results record `results/2026-12-03_1252_AMENDMENT-13_RESULTS.md`.
+- Analyses: leave-one-cohort-out test of the binormal model (M1); estimation of the target luminal B share from unlabeled scores (EM prior adjustment, adjusted count) and correction of derived cut-offs, within cohorts and between SCAN-B tumor-size subgroups (M2, M2b); case mix against simulated interlaboratory scoring variation (M3); net benefit of thresholds derived at 25% and 65% luminal B (M4); the two-threshold band of 5% and 30% (M5); planning tables (M6).
+- Figures: `code/s35_figures_v4.py` (Figures 5 and 6; Figures 1 to 4 recolored).
