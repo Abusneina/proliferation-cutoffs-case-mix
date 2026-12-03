@@ -1,0 +1,13 @@
+{
+ "mode": "selftest",
+ "seed": 2026120314,
+ "within_flag_rates": {
+  "METABRIC": 0.05,
+  "SCAN-B": 0.07,
+  "TCGA-BRCA": 0.025
+ },
+ "size_small_to_large_flag_rate": 0.05,
+ "d1_false_alarm_ok": true,
+ "d1_detects_failing_split": false,
+ "d1_usable": false
+}

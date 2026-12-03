@@ -1,0 +1,4 @@
+cohort,n,flag_rate
+METABRIC,200,0.05
+SCAN-B,200,0.07
+TCGA-BRCA,200,0.025
