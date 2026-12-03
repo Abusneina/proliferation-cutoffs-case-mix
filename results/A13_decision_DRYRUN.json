@@ -1,0 +1,17 @@
+{
+ "mode": "dryrun",
+ "seed": 20261203,
+ "m1_criterion_met": null,
+ "m2_sk_em_better_than_k": false,
+ "m2_accoffset_em_better_than_acc": false,
+ "m3_primary_verdict": "measurement larger",
+ "m4_ci_excludes_0": {
+  "METABRIC": true,
+  "SCAN-B": true
+ },
+ "m5_contained": true,
+ "m5_band_qA": [
+  21.08843537414966,
+  87.07482993197279
+ ]
+}

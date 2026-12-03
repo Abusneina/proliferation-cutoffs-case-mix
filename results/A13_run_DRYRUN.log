@@ -1,0 +1,30 @@
+[    0.0s] Amendment 13 run, mode=DRY RUN (permuted labels), seed=20261203
+[    0.0s] s27 SHA-256 aa17d477f9c9bf4d44dbd87244d95be9a4ffd793157bf7a709429f3da6f47fad
+[    0.0s] s34 SHA-256 56bfa28c9a153b31bfd37bbbd5db76493bc298589349478c87a9f871943890d8
+[    0.0s] GSE81538 file SHA-256 619a149dc1998c0857a6a6bed83ce3855652c049e56f36d9572ef056250cc79c
+[    0.0s] python 3.13.18, numpy 2.5.3, pandas 3.0.5
+[    0.7s] M1 P2: done
+[    0.8s] M1 P1: done
+[    0.8s] M1 criterion (P2, pooled points, K and ACC, |pred - resampled| <= 0.10 in every held-out cohort): None
+[   11.8s] M2 TCGA-BRCA P2: done
+[   21.8s] M2 TCGA-BRCA P1: done
+[   34.4s] M2 METABRIC P2: done
+[   46.1s] M2 METABRIC P1: done
+[   51.0s] M2 SCAN-B P2: done
+[   56.6s] M2 SCAN-B P1: done
+[   56.9s] M2 criterion: SK_EM below K in all cohorts: False; ACCoff_EM below ACC in all cohorts: False
+[   57.6s] M2b SCAN-B size split: done
+[   57.9s] M3 TCGA-BRCA: done
+[   58.1s] M3 METABRIC: done
+[   58.4s] M3 SCAN-B: done
+[   58.5s] M3 primary scenario (K, reliability 0.71, lab fraction 0.5): ratios {'METABRIC': 0.29, 'SCAN-B': 0.48, 'TCGA-BRCA': 0.28} -> measurement larger
+[   58.5s] M4 TCGA-BRCA P2: done
+[   58.5s] M4 TCGA-BRCA P1: done
+[   58.5s] M4 METABRIC P2: done
+[   58.5s] M4 METABRIC P1: done
+[   58.5s] M4 SCAN-B P2: done
+[   58.6s] M4 SCAN-B P1: done
+[   58.6s] GSE81538 identity check: eligible 256, LumA 147, LumB 85 (expected 256, 147, 85)
+[   58.6s] M5: band q_A (21.1, 87.1); >= 90% of relabelled tumors inside band in all cohorts (P2): True
+[   58.6s] M6 skipped in test modes (uses registered Amendment 11 derivations)
+[   58.6s] done

@@ -1,0 +1,17 @@
+{
+ "mode": "registered",
+ "seed": 20261203,
+ "m1_criterion_met": true,
+ "m2_sk_em_better_than_k": true,
+ "m2_accoffset_em_better_than_acc": true,
+ "m3_primary_verdict": "measurement larger",
+ "m4_ci_excludes_0": {
+  "METABRIC": true,
+  "SCAN-B": true
+ },
+ "m5_contained": true,
+ "m5_band_qA": [
+  26.53061224489796,
+  93.87755102040816
+ ]
+}

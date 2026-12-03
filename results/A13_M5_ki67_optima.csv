@@ -1,0 +1,7 @@
+pi,K_opt_ki67,ACC_opt_ki67,K_inside_band,ACC_inside_band
+15,15.0,25.0,True,True
+25,15.0,25.0,True,True
+35,15.0,15.0,True,True
+45,15.0,15.0,True,True
+55,15.0,15.0,True,True
+65,15.0,10.0,True,True
