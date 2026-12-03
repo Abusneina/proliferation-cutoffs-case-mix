@@ -119,6 +119,12 @@ Revision for *Cancer Epidemiology*: "Case mix and agreement-optimized proliferat
 - Figures: `code/s32_figures_revision.py` (Figures 1 and 3; Figures 2 and 4 are the former Figures 4 and 3 flattened to RGB). Online Resources 1, 2 and 4: `code/s33_online_resources_revision.py`.
 - Manuscript source: `manuscript/content_ce.py`, `manuscript/build_ce.py`, `manuscript/build_ce.js`.
 
+## Release 2.4 (3 December 2026)
+Post hoc sensitivity analyses PH6 to PH9 (not registered; plan `posthoc/2026-12-03_2015_POSTHOC-6-9_PLAN.md` committed before the run, results `posthoc/2026-12-03_2020_POSTHOC-6-9_RESULTS.md`).
+- Script: `posthoc/ph6_9_v42_sensitivity.py` (seed 20261204). Run: `python3 -I posthoc/ph6_9_v42_sensitivity.py`.
+- Analyses: transfer error against an independent half-cohort optimum (PH6); kappa against all PAM50 classes of the stratum (PH7); net-benefit averaging windows (PH8); slopes without TCGA-BRCA and quantile-to-Ki-67 translation (PH9).
+- Figures: `code/s35_figures_v4.py` redraws Figure 6a with grouped reliability axis and a case-mix band.
+
 ## Release 2.3 (3 December 2026)
 Amendment 14, registered at https://osf.io/6dxpj before its run (posted in osf.io/cwkd9 at 14:06 and registered at 14:09 UTC+2; posting record `protocol/2026-12-03_1422_POSTING-RECORD_AMENDMENT-14.txt`).
 - Script: `code/s38_amendment14.py` (SHA-256 dd0b22e50b59961dec44b498fc8aaf4306b975f959137a7864d0333f1d9ca96e), imports `s34` unchanged. Run: `python3 -I code/s38_amendment14.py`. Outputs `results/A14_*`; results record `results/2026-12-03_1426_AMENDMENT-14_RESULTS.md`.
