@@ -1,4 +1,4 @@
-"""s35_figures_v4.py  Figures for manuscript v4.0 (Amendment 13). 174 mm wide, 600 dpi RGB TIFF (LZW), no titles inside.
+"""s35_figures_v4.py  Figures for manuscript v4.2 (Amendment 13). 174 mm wide, 600 dpi RGB TIFF (LZW), no titles inside.
 Figs 1-4: the revision TIFFs of 13 Nov 2026 recolored to the NPG palette (purple, amber and crimson series to navy,
 red and teal). Figs 5-6: drawn from results/A13_*.csv.
 Usage: python3 -I code/s35_figures_v4.py <output folder>"""
@@ -36,7 +36,9 @@ for i in [1, 2, 3, 4]:
 
 COL = NPG
 MK = {"TCGA-BRCA": "o", "METABRIC": "s", "SCAN-B": "^"}; LS = {"TCGA-BRCA": "-", "METABRIC": "--", "SCAN-B": "-."}
-C3 = ["TCGA-BRCA", "METABRIC", "SCAN-B"]; GREYS = ["#2B2B2B", "#8C8C8C", "#D2D2D2"]
+C3 = ["TCGA-BRCA", "METABRIC", "SCAN-B"]
+# method colors for Fig. 5 bars: NPG secondary tones, distinct from the cohort colors; hatching keeps grayscale prints readable
+METH = ["#F39B7F", "#8491B4", "#91D1C2"]; HATCH = ["", "//", ".."]
 def letter(ax, s): ax.text(-0.18, 1.02, s, transform=ax.transAxes, fontsize=10, fontweight="bold", va="bottom")
 def save(fig, name):
     fig.savefig(os.path.join(OUT, name + ".png"), dpi=600, bbox_inches="tight")
@@ -45,7 +47,7 @@ def save(fig, name):
 def bars(ax, groups, series, vals, labels):
     x = np.arange(len(groups)); w = 0.8 / len(series)
     for j, s in enumerate(series):
-        ax.bar(x + (j - (len(series) - 1) / 2) * w, [vals[(g, s)] for g in groups], w, color=GREYS[j], edgecolor="#2B2B2B", lw=0.5, label=labels[j])
+        ax.bar(x + (j - (len(series) - 1) / 2) * w, [vals[(g, s)] for g in groups], w, color=METH[j], hatch=HATCH[j], edgecolor="#3B3B3B", lw=0.5, label=labels[j])
     ax.set_xticks(x); ax.set_xticklabels(groups)
 
 # Figure 5: correction without a reference test (M2, M2b)
