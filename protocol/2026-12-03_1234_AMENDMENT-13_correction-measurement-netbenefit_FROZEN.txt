@@ -1,0 +1,156 @@
+PROTOCOL AMENDMENT 13  -  OUT-OF-SAMPLE MODEL TEST, CORRECTION WITHOUT A REFERENCE TEST, CASE MIX
+AGAINST SCORING VARIATION, NET BENEFIT, TWO-THRESHOLD DESIGN, PLANNING TABLES  -  FROZEN
+Drafted: 2026-12-03 12:18 UTC+2; wording checked against the script and frozen 2026-12-03 12:34 UTC+2
+(times read from the system clock). Author: Abdelmuhsen M. Abusneina.
+Status: FROZEN on the author's approval (2026-12-03). Binding once
+posted on OSF (osf.io/cwkd9) and registered, BEFORE the registered run of code/s34_amendment13.py.
+
+WHY THIS AMENDMENT
+  All earlier results are known (Amendments 2 to 12, post hoc analyses PH1 to PH5, Error Logs 1 to 6).
+  Eight written critiques of manuscript v3.3 obtained before submission (3 December 2026; supplied by
+  the author; none is a journal peer review) agreed that the principle studied here (agreement-
+  optimal cut-offs depend on prevalence) is established, and asked what the study adds. They proposed,
+  among other analyses: (1) an out-of-sample test of the binormal model; (2) a correction that does
+  not require the target laboratory to know its luminal B share; (3) a comparison of case mix with
+  interlaboratory scoring variation; (4) the clinical cost of a threshold derived at the wrong
+  prevalence, as net benefit; (5) the two-threshold design of the International Ki67 Working Group;
+  (6) planning tables and intervals for derivation studies. This amendment specifies these analyses.
+  It was written with every earlier result known; registration fixes the specification before the
+  results of these analyses are seen.
+
+WHAT HAS BEEN LOOKED AT
+  - Column names of results/cohort_tcga.csv, cohort_metabric.csv and cohort_scanb.csv, and the
+    minimum and maximum of TIME in each (months: TCGA-BRCA 0.0 to 160.9; METABRIC 0.1 to 355.2;
+    SCAN-B 1.8 to 81.2). No outcome summary by score or subtype.
+  - All Amendment 11 and 12 outputs, including A11_O1_slopes.csv (resampled slopes), A11_model.csv
+    (binormal a and b of each cohort), A11_O4_relabelling.csv (K thresholds derived at 25% and 65%
+    luminal B) and Table S24 (luminal A quantiles of Ki-67 values in GSE81538).
+  - GSE81538 series matrix downloaded again on 2026-12-03 (SHA-256 619a149d...0cc79c); identity
+    check 256 eligible, 147 luminal A, 85 luminal B. During the code test below, the luminal A
+    quantiles of Ki-67 5% and 30% were printed: 26.5 and 93.9. The self-test also wrote the Ki-67
+    optima of M5(a) from the real GSE81538 data to a file that was not opened and was deleted; those
+    optima follow from the known Amendment 12 N8 results.
+  - Code tests of s34_amendment13.py: (a) a self-test on synthetic data (luminal A N(0,1), luminal B
+    N(1.6,1), random outcomes; suffix _SELFTEST); (b) a dry run on the real cohorts with PAM50 labels
+    and survival outcomes permuted (seed 1; suffix _DRYRUN). Their outputs were seen; they carry no
+    information on the real results.
+  Consequences for interpretation: M1 uses parameters and resampled slopes that are already known,
+  so its outcome can be partly anticipated; M5 and M6 re-express known quantities and are
+  descriptive. The results of M2, M2b, M3 and M4 have not been computed on the real data.
+
+DATA
+  As Amendments 11 and 12: results/cohort_*.csv (unchanged), the deposited Amendment 11 outputs, and
+  GSE81538 consensus Ki-67 with the Amendment 7 eligibility (the run stops if the identity check fails).
+
+RULES, SCALE AND MODEL
+  The rules K, ACC, PM, YJ and SK, candidate thresholds, tie rule, q_A scale (quantile of the full-
+  cohort luminal A distribution) and binormal fit are those of s27_amendment11.py, imported unchanged
+  (SHA-256 checked at run time). P2 is primary and P1 secondary throughout. Reference optima at a
+  target share are computed by exact reweighting of the full luminal set (luminal A and B score
+  distributions held fixed), with the K and ACC rules and the same tie rule.
+
+ANALYSES
+  M1  Leave-one-cohort-out test of the binormal model. For each held-out cohort, fit one probit-probit
+      line to the pooled empirical ROC points of the other two cohorts (primary; FPR and TPR within
+      0.05 to 0.95) and, secondarily, average their a and b. Predict the model slope of the K and ACC
+      optima on luminal B share (15% to 65%) and the optimum location at each share; compare with the
+      held-out cohort's resampled slope (Amendment 11 O1, n = 1,000) and its resampled medians (RMSE
+      of location). The in-sample model is listed alongside.
+  M2  Correction without a reference test. Within each cohort, a source derivation set (n = 400,
+      labeled, resampled within subtype at luminal B share p_s) and an unlabeled target sample
+      (n = 400; n = 150 secondary; resampled within subtype at share p_t), p_s and p_t each in
+      {25, 35, 45, 55, 65}; 200 repetitions per pair. The target share is estimated from the
+      unlabeled target scores by (i) EM re-estimation of the class prior (Saerens et al. 2002),
+      using a logistic model of luminal B on the score fitted in the source set (primary; estimate
+      bounded to 1% to 99%), and
+      (ii) the adjusted count with the source K threshold, p = (q - FPR)/(TPR - FPR), bounded to
+      5% to 95% (secondary). Rules derived in the source set: K; SK weighted to the true p_t (oracle),
+      to the EM estimate and to the adjusted-count estimate; ACC; and ACC shifted by the prior
+      log-odds offset, threshold where b0 + b1*x + ln[p/(1-p)] - ln[p_s/(1-p_s)] = 0, with p the true
+      p_t (oracle), the EM or the adjusted-count estimate. Outcome: error in q_A points against the
+      reference optimum of the same family (K family against the K optimum at p_t; ACC family
+      against the ACC optimum at p_t); RMSE and bias over pairs with p_s different from p_t (primary)
+      and equal (reported); RMSE of the estimated share in percentage points. A source set whose
+      K rule finds no valid threshold or whose logistic slope is not positive is skipped; the retained
+      repetitions can be counted in the deposited derivations file.
+      Reference optima: candidate thresholds are observed values at which the reweighted proportion
+      called luminal B-like lies between 5% and 95% (the analogue of the s27 window).
+  M2b The same estimation between natural subgroups, where label shift does not hold: SCAN-B tumor
+      size <= 20 mm versus > 20 mm (the Amendment 12 primary split), both directions; 500 source
+      samples of 400 tumors drawn with replacement from the derivation subgroup; the whole other
+      subgroup as unlabeled target (tumors with missing size excluded, as in Amendment 12). Rules K,
+      SK oracle, SK with the EM estimate; error against the target subgroup's K optimum.
+  M3  Case mix against scoring variation (simulation on the real score distributions, P2). Scenario
+      reliabilities R from the international Ki67 reproducibility study (Polley et al. 2013, log2
+      scale): 0.94 (within laboratory), 0.71 (between laboratories, central staining; primary) and
+      0.59 (between laboratories, local staining). Non-case variance s2 = var(luminal scores)
+      x (1 - R)/R, of which a fraction lambda in {0, 0.5 (primary), 1} is a laboratory-level shift
+      and the rest independent per-tumor error. Each repetition: a derivation set (n = 400, within-
+      subtype resampling at shares 25% to 65%) read by a derivation laboratory (shift b_d plus
+      per-tumor error); the K (and YJ) threshold derived on those readings; applied by an independent
+      laboratory (shift b_a), giving an effective threshold t - b_a on the true scale, expressed as
+      q_A. 300 repetitions per share and scenario, plus a no-noise run. Components: case mix SD
+      (between-share SD of means, no-noise run), sampling SD (within-share, no-noise run),
+      measurement SD (square root of the within-share variance with noise minus without). Outcome:
+      ratio of case-mix SD to measurement SD.
+  M4  Net benefit of thresholds derived at the two ends of the published range. Whole ER+/HER2-
+      stratum of each cohort, native endpoint (TCGA-BRCA progression-free interval, METABRIC derived
+      disease-specific survival, SCAN-B overall survival); horizon 120 months in METABRIC and 60 months
+      in SCAN-B and TCGA-BRCA. Strategies: luminal B-like (above threshold) treated, with the K
+      thresholds derived at 25% and 65% luminal B (Amendment 11 O4, medians at n = 1,000); the full-
+      cohort YJ threshold; treat all; treat none (net benefit 0 by definition). Net benefit with censored outcomes (Kaplan-Meier risk
+      among test-positives) at threshold probabilities 0.05 to 0.30. Summary: difference in net
+      benefit (threshold at 25% minus at 65%) averaged over threshold probabilities 0.10 to 0.25, per
+      1,000 patients, with a 95% interval from 1,000 patient-level bootstrap samples (thresholds
+      fixed). METABRIC and SCAN-B primary; TCGA-BRCA descriptive (few events).
+  M5  Two-threshold design. (a) GSE81538: K and ACC optima of consensus Ki-67 at luminal B shares of
+      15% to 65% (exact reweighting); whether each lies strictly between 5% and 30%. (b) RNA cohorts:
+      the band between the luminal A quantiles of Ki-67 5% and 30% in GSE81538, carried to each
+      cohort's luminal A distribution (an approximation across platforms); percentage of luminal
+      tumors in the band (indeterminate); percentage of the tumors relabeled between the 25% and 65%
+      K thresholds (Amendment 11 O4) that fall inside the band; whether the 2.5th to 97.5th percentile
+      range of K-derived q_A (n = 400, shares 25% to 65%) lies inside the band.
+  M6  From the deposited Amendment 11 derivations: (a) 95% predictive interval (2.5th and 97.5th
+      percentiles) of the derived q_A for each cohort, score, rule, n (150, 400, 1,000) and share; the
+      n needed for a half-width of 5 and of 10 q_A points, extrapolated from n = 1,000 assuming
+      proportionality to 1/sqrt(n); (b) 95% bootstrap interval (1,000 resamples of repetitions within
+      share) of the case-mix share of variance at n = 400 over shares 25% to 65%; (c) slopes over
+      shares 15% to 45% and 45% to 65%; whether these match the post hoc values cited in manuscript
+      v3.3 (0.44 to 0.51 against 0.24 to 0.39 for K) is stated, and the deposited values replace them.
+
+INTERPRETATION RULES FIXED NOW
+  - M1: the model is described as predicting a held-out cohort if, for P2 with pooled points,
+    |predicted - resampled slope| <= 0.10 (the Amendment 11 tolerance) for K and ACC in every held-out
+    cohort. Otherwise the cross-population use of the model is described as not supported.
+  - M2: correction without a reference test is described as working within cohorts if, for P2 with
+    unlabeled targets of 400 and p_s different from p_t, the RMSE of SK with the EM estimate is lower
+    than that of K in all three cohorts; stated separately for the ACC offset with the EM estimate
+    against ACC. The extra error relative to the oracle is reported in every case.
+  - M2b is reported as the test of the same correction when spectrum also differs; no criterion.
+  - M3: case mix is described as moving the agreement-derived threshold more than interlaboratory
+    scoring variation if the ratio exceeds 1 in all three cohorts in the primary scenario (K,
+    R = 0.71, lambda = 0.5); less if below 1 in all three; otherwise mixed. M3 is a simulation under
+    stated assumptions about measurement error, not a measurement of it; all scenarios are reported.
+  - M4: the derivation case mix is described as changing net benefit in a cohort if the 95% interval
+    of the averaged difference excludes 0. Outcomes reflect treatments actually received, so M4
+    measures prognostic net benefit and says nothing about benefit from chemotherapy.
+  - M5 and M6 are descriptive.
+  - No adjustment for multiple comparisons. All results enter the manuscript or Online Resource 4
+    whatever they show.
+
+SCRIPT AND RUN
+  code/s34_amendment13.py, SHA-256 56bfa28c9a153b31bfd37bbbd5db76493bc298589349478c87a9f871943890d8
+  (recorded 2026-12-03 12:18 UTC+2). Seed 20261203. Registered run:
+    python3 -I code/s34_amendment13.py <GSE81538_series_matrix.txt.gz>
+  The registered run uses this file unchanged; any change is logged as an error log before the run.
+
+REFERENCES NAMED ABOVE (checked 2026-12-03)
+  Saerens M, Latinne P, Decaestecker C. Adjusting the outputs of a classifier to new a priori
+    probabilities: a simple procedure. Neural Comput. 2002;14:21-41. doi:10.1162/089976602753284446
+  Polley MY, Leung SC, McShane LM, et al. An international Ki67 reproducibility study. J Natl Cancer
+    Inst. 2013;105:1897-906. doi:10.1093/jnci/djt306 (ICCs 0.94, 0.71 and 0.59 from its abstract)
+  Vickers AJ, Elkin EB. Decision curve analysis: a novel method for evaluating prediction models.
+    Med Decis Making. 2006;26:565-74. doi:10.1177/0272989X06295361
+  Vickers AJ, Cronin AM, Elkin EB, Gonen M. Extensions to decision curve analysis, a novel method for
+    evaluating diagnostic tests, prediction models and molecular markers. BMC Med Inform Decis Mak.
+    2008;8:53. doi:10.1186/1472-6947-8-53 (net benefit with censored outcomes, used in M4)

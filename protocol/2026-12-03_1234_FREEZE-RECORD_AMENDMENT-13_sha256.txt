@@ -1,0 +1,9 @@
+FREEZE RECORD  -  AMENDMENT 13
+Frozen: 2026-12-03 12:34 UTC+2 (system clock), on the author's approval in chat.
+SHA-256 of the frozen files:
+  7b69c1a25deb9c6049d6293b7820cb14a090de0419f76ee728be5dbc1b57576e  2026-12-03_1234_AMENDMENT-13_correction-measurement-netbenefit_FROZEN.txt
+  56bfa28c9a153b31bfd37bbbd5db76493bc298589349478c87a9f871943890d8  2026-12-03_1234_s34_amendment13_FROZEN.py
+  56bfa28c9a153b31bfd37bbbd5db76493bc298589349478c87a9f871943890d8  code/s34_amendment13.py (identical to the frozen copy)
+  aa17d477f9c9bf4d44dbd87244d95be9a4ffd793157bf7a709429f3da6f47fad  code/s27_amendment11.py (imported, unchanged)
+  619a149dc1998c0857a6a6bed83ce3855652c049e56f36d9572ef056250cc79c  GSE81538_series_matrix.txt.gz (downloaded 2026-12-03)
+No registered run of s34_amendment13.py has been made. Test outputs carry the suffixes _SELFTEST and _DRYRUN.
