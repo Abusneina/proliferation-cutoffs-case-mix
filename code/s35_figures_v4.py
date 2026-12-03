@@ -78,18 +78,23 @@ M3 = pd.read_csv(f"{RS}/A13_M3_summary.csv"); M3 = M3[M3.rule == "K"]
 M4 = pd.read_csv(f"{RS}/A13_M4_curves.csv"); M4 = M4[M4.score == "P2"]
 fig, ax = plt.subplots(1, 2, figsize=(6.85, 2.9))
 sc = [(r, l) for r in [0.94, 0.71, 0.59] for l in [0.0, 0.5, 1.0]]
+xs = np.array([gi * 3.6 + li for gi in range(3) for li in range(3)], float)   # three groups of three, with gaps
+cm = [M3[M3.cohort == c].sd_casemix.iloc[0] for c in C3]
+ax[0].axhspan(min(cm), max(cm), color="#D9D9D9", lw=0, zorder=0, label="Case mix (range of cohorts)")
 for k, c in enumerate(C3):
     g = M3[M3.cohort == c].set_index(["reliability", "lab_fraction"])
-    ax[0].plot(np.arange(len(sc)) + (k - 1) * 0.18, [g.loc[s, "sd_measurement"] for s in sc], marker=MK[c], color=COL[c], ls="none", ms=4.5, label=c)
-    ax[0].axhline(g.sd_casemix.iloc[0], color=COL[c], ls=LS[c], lw=1)
-ax[0].plot([], [], color="#6B6B6B", lw=1, label="Case mix (lines)")
-ax[0].set_xticks(range(len(sc))); ax[0].set_xticklabels([f"{r:.2f}\n{l:g}" for r, l in sc])
-ax[0].set_xlabel("Reliability / laboratory fraction"); ax[0].set_ylabel("SD of derived cut-off\n(luminal A quantile points)")
+    ax[0].plot(xs + (k - 1) * 0.22, [g.loc[s_, "sd_measurement"] for s_ in sc], marker=MK[c], color=COL[c], ls="none", ms=4.5, label=c)
+for gi in range(1, 3): ax[0].axvline(gi * 3.6 - 1.3, color="#BBBBBB", lw=0.6)
+ax[0].set_xticks(xs); ax[0].set_xticklabels([f"{l:g}" for _, l in sc])
+for gi, r in enumerate([0.94, 0.71, 0.59]):
+    ax[0].text(gi * 3.6 + 1, -0.125, f"Reliability {r:.2f}", transform=ax[0].get_xaxis_transform(), ha="center", va="top", fontsize=7)
+ax[0].set_xlabel("Laboratory-level fraction of scoring error", labelpad=17)
+ax[0].set_ylabel("SD of derived cut-off\n(luminal A quantile points)")
 ax[0].set_ylim(-1, 36); ax[0].legend(loc="upper left")
 for c in C3:
     g = M4[M4.cohort == c].pivot_table(index="pt", columns="strategy", values="net_benefit")
     ax[1].plot(100 * g.index, 1000 * (g.K_derived_25 - g.K_derived_65), color=COL[c], ls=LS[c], lw=1.5, label=c)
-ax[1].axvspan(10, 25, color="#EEEEEE", lw=0, zorder=0); ax[1].axhline(0, color="#6B6B6B", lw=0.8)
+ax[1].axvspan(10, 25, color="#EEEEEE", lw=0, zorder=0); ax[1].text(17.5, -57, "Registered window", ha="center", fontsize=7, color="#555555"); ax[1].axhline(0, color="#6B6B6B", lw=0.8)
 ax[1].set_xlabel("Threshold probability (%)"); ax[1].set_ylabel("Net benefit, 25% minus 65%\n(per 1,000 patients)")
 ax[1].set_ylim(-60, 75); ax[1].legend(loc="upper left"); ax[1].margins(x=0.02)
 for a, l in zip(ax, "ab"): letter(a, l)
