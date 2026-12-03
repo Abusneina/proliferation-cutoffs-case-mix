@@ -1,0 +1,13 @@
+{
+ "mode": "registered",
+ "seed": 2026120314,
+ "within_flag_rates": {
+  "METABRIC": 0.034,
+  "SCAN-B": 0.074,
+  "TCGA-BRCA": 0.052
+ },
+ "size_small_to_large_flag_rate": 0.21,
+ "d1_false_alarm_ok": true,
+ "d1_detects_failing_split": false,
+ "d1_usable": false
+}
