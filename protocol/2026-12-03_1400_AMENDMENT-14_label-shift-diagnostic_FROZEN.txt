@@ -1,0 +1,66 @@
+PROTOCOL AMENDMENT 14  -  A LABEL-SHIFT DIAGNOSTIC FOR THE CORRECTION FROM UNLABELED SCORES, AND THE RELABELING
+ZONE AGAINST TWO-THRESHOLD BANDS OF EQUAL WIDTH  -  FROZEN
+Drafted and frozen: 2026-12-03 14:00 UTC+2 (time read from the system clock), on the author's approval in chat.
+Author: Abdelmuhsen M. Abusneina. Binding once posted on OSF (osf.io/cwkd9) and registered, BEFORE the registered run
+of code/s38_amendment14.py.
+
+WHY THIS AMENDMENT
+  All earlier results are known, including every Amendment 13 result (osf.io/54ncq). Critiques of manuscript v4.0
+  supplied by the author (3 December 2026; none is a journal peer review) asked (1) for an operational test that tells a
+  laboratory when the correction from unlabeled scores (Amendment 13, M2) will fail, because it failed between SCAN-B
+  tumor-size subgroups (M2b) where tumor spectrum also differs; and (2) whether the finding that the 5%-30% band of the
+  International Ki67 Working Group contains most relabeled tumors (M5) is more than a consequence of the band's width.
+
+WHAT HAS BEEN LOOKED AT
+  - Every result of Amendments 2 to 13, including M2b (SCAN-B size split: uncorrected kappa 4.8 and 2.7 quantile points;
+    kappa weighted to the EM share 13.9 and 1.8) and M5 (band of luminal A quantiles 26.5 to 93.9; 54% to 59% of
+    luminal tumors inside; 90% to 100% of relabeled tumors inside).
+  - Code tests of s38_amendment14.py: (a) self-tests on synthetic cohorts (luminal A N(0,1), luminal B N(1.6,1); a
+    "size" group shifted by +0.5 SD within both subtypes); (b) a dry run on the real cohorts with PAM50 labels permuted.
+    Their outputs were seen. The first self-test showed a false-alarm rate of 35% to 39% under exact label shift because
+    the bootstrap ignored the source set's own sampling error; the bootstrap was corrected to resample the source set
+    and refit the model in each replicate (false-alarm rate 2.5% to 7% in the next self-test). The self-tests also
+    showed that a shift of both subtypes in the same direction is hard to detect from unlabeled scores (flag rate 5% to
+    15% for the shifted direction with source sets of 400), because such a shift resembles a change in prevalence.
+  NOT looked at: any D1 result on the real labels; the D2 band positions for the real relabeling zones (these follow
+  from known quantities, see below).
+
+DATA
+  results/cohort_*.csv (unchanged); 18-gene score P2; PAM50 luminal tumors; results/A11_O4_relabelling.csv.
+
+ANALYSES
+  D1  Label-shift diagnostic. Given a labeled source set and unlabeled target scores: fit the logistic model of luminal
+      B on the score in the source set, estimate the target share by EM prior adjustment (both as Amendment 13, M2), and
+      compute the Kolmogorov-Smirnov distance between the target empirical distribution and the source mixture
+      (1 - p) F_A + p F_B at the estimated share p. P-value: bootstrap with 100 replicates, each resampling the source
+      luminal A and B tumors with replacement, refitting the logistic model, drawing a target of the same size from the
+      original source mixture at p, re-estimating the share and recomputing the distance; p = (1 + number of replicates
+      with distance at least the observed) / 101. The target is flagged when p < 0.05.
+      D1a Within cohorts, where label shift holds by design: source sets of 400 and unlabeled targets of 400 drawn within
+          subtype at shares p_s and p_t in {25, 35, 45, 55, 65}%, 20 repetitions per pair, all three cohorts.
+      D1b Between natural SCAN-B subgroups (tumor size 20 mm or less against more; node-negative against node-positive;
+          age under 50 against 50 or older; as Amendment 12), both directions: the whole other subgroup as target;
+          source = the whole derivation subgroup (one test) and 100 bootstrap sets of 400 from it. Reported with the
+          error of kappa weighted to the EM share against the target subgroup's kappa optimum, overall and by flag.
+  D2  Relabeling zone against bands of equal width. In each RNA cohort, the band of luminal A quantiles with the width of
+      the Amendment 13 band (67.3 points) placed at lower limits 0 to 32.5 in steps of 2.5, and at the Amendment 13
+      position (26.5): percentage of the tumors relabeled between the 25% and 65% kappa thresholds (Amendment 11 O4)
+      inside the band, and percentage of luminal tumors inside it. Also the relabeling zone itself as the narrowest band
+      containing all relabeled tumors. Descriptive; its outcome follows from known quantities.
+
+INTERPRETATION RULES FIXED NOW
+  - D1 is described as usable to flag the failing case if (i) the within-cohort flag rate is at most 10% in every cohort
+    and (ii) in the SCAN-B size split from small to large tumors (the direction in which the correction failed), the
+    flag rate over the 100 bootstrap source sets is at least 80%. If (i) holds and (ii) does not, D1 is described as
+    calibrated but unable to detect the spectrum difference that defeated the correction, and the article says that no
+    test on unlabeled scores was found that warns of this failure. If (i) fails, D1 is described as miscalibrated.
+  - The whole-subgroup tests and the other splits are reported without a criterion.
+  - D2 is descriptive.
+  - All results enter the manuscript or Online Resource 4 whatever they show. No adjustment for multiple comparisons.
+
+SCRIPT AND RUN
+  code/s38_amendment14.py, SHA-256 dd0b22e50b59961dec44b498fc8aaf4306b975f959137a7864d0333f1d9ca96e
+  (recorded 2026-12-03 14:00 UTC+2). Imports code/s34_amendment13.py unchanged (SHA-256 checked) and protects the
+  registered Amendment 11 and 13 logs. Seed 2026120314. Registered run:
+    python3 -I code/s38_amendment14.py
+  The registered run uses this file unchanged; any change is logged as an error log before the run.
