@@ -1,0 +1,8 @@
+FREEZE RECORD  -  AMENDMENT 14
+Frozen: 2026-12-03 14:00 UTC+2 (system clock), on the author's approval in chat ("Amendment 14 first").
+SHA-256 of the frozen files:
+  70ff7d741b50cf347330614172f9297d0a8d40d359e3e13eb951f7dc72658fde  2026-12-03_1400_AMENDMENT-14_label-shift-diagnostic_FROZEN.txt
+  dd0b22e50b59961dec44b498fc8aaf4306b975f959137a7864d0333f1d9ca96e  2026-12-03_1400_s38_amendment14_FROZEN.py
+  dd0b22e50b59961dec44b498fc8aaf4306b975f959137a7864d0333f1d9ca96e  code/s38_amendment14.py (identical to the frozen copy)
+  56bfa28c9a153b31bfd37bbbd5db76493bc298589349478c87a9f871943890d8  code/s34_amendment13.py (imported, unchanged)
+No registered run of s38_amendment14.py has been made. Test outputs carry the suffixes _SELFTEST and _DRYRUN.

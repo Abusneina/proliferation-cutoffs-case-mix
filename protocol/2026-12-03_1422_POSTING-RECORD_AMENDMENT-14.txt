@@ -1,0 +1,23 @@
+POSTING AND REGISTRATION RECORD  -  PROTOCOL AMENDMENT 14
+Written: 2026-12-03 14:22 UTC+2 (system clock), before the registered run of code/s38_amendment14.py.
+
+POSTED ON OSF (project osf.io/cwkd9, osfstorage; upload times from the OSF API, UTC)
+  protocol/2026-12-03_1400_s38_amendment14_FROZEN.py                    2026-12-03 12:06:28Z  11,659 bytes
+  protocol/2026-12-03_1400_FREEZE-RECORD_AMENDMENT-14_sha256.txt        2026-12-03 12:06:45Z     752 bytes
+  protocol/2026-12-03_1400_AMENDMENT-14_label-shift-diagnostic_FROZEN.txt 2026-12-03 12:06:55Z  5,827 bytes
+  (also posted: results/2026-12-03_1252_AMENDMENT-13_RESULTS.md, 4,704 bytes)
+
+REGISTERED
+  OSF registration osf.io/6dxpj, 2026-12-03 14:09:26 UTC+2, made public.
+
+SCRIPT CHECK BEFORE THE RUN
+  code/s38_amendment14.py SHA-256 dd0b22e50b59961dec44b498fc8aaf4306b975f959137a7864d0333f1d9ca96e,
+  identical to the frozen and posted copy.
+
+TEST OUTPUTS PRESENT BEFORE THE RUN
+  results/A14_*_SELFTEST* and results/A14_*_DRYRUN* were written by a copy of the script that differed from the
+  frozen copy only in how it protected the Amendment 13 self-test log (the frozen version was restored before
+  posting). The analysis code was identical. They carry no information on the real results.
+
+REGISTERED RUN
+  python3 -I code/s38_amendment14.py   (started after this record was committed)

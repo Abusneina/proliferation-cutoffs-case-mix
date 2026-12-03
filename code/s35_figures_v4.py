@@ -1,6 +1,6 @@
 """s35_figures_v4.py  Figures for manuscript v4.0 (Amendment 13). 174 mm wide, 600 dpi RGB TIFF (LZW), no titles inside.
-Figs 1-4: the revision TIFFs of 13 Nov 2026 with the amber series recolored to magenta (hue 20-55 deg -> 320 deg;
-saturation and value kept). Figs 5-6: drawn from results/A13_*.csv.
+Figs 1-4: the revision TIFFs of 13 Nov 2026 recolored to the NPG palette (purple, amber and crimson series to navy,
+red and teal). Figs 5-6: drawn from results/A13_*.csv.
 Usage: python3 -I code/s35_figures_v4.py <output folder>"""
 import os, sys
 import numpy as np, pandas as pd
@@ -13,17 +13,28 @@ RS = os.path.join(ROOT, "results"); OUT = sys.argv[1]; os.makedirs(OUT, exist_ok
 plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "legend.fontsize": 7, "xtick.labelsize": 7, "ytick.labelsize": 7,
                      "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False})
 
+# NPG palette (Nature Publishing Group): navy, red, teal for TCGA-BRCA, METABRIC, SCAN-B
+NPG = {"TCGA-BRCA": "#3C5488", "METABRIC": "#E64B35", "SCAN-B": "#00A087"}
+# source colors of the 13 Nov figures: purple (TCGA-BRCA), amber (METABRIC), crimson (SCAN-B); (hue range, base color)
+SRCCOL = {"TCGA-BRCA": ((240, 300), "#7B5EA7"), "METABRIC": ((20, 55), "#C27C0E"), "SCAN-B": ((330, 375), "#A63D40"),
+          "overlap": ((300, 330), "#A85A86")}   # translucent purple-over-crimson bands become neutral grey
+NPG_PLUS = {**NPG, "overlap": "#8C8C8C"}
 def recolor(src, dst):
+    """Replace each source series color by its NPG color; antialiased and translucent pixels keep their blend with
+    white (weight = pixel saturation / saturation of the source color)."""
     a = np.asarray(Image.open(src).convert("RGB")).astype(float) / 255
-    h = mc.rgb_to_hsv(a); hue = h[..., 0] * 360
-    m = (hue >= 20) & (hue <= 55) & (h[..., 1] > 0.05)
-    h[..., 0] = np.where(m, 320 / 360, h[..., 0])
-    Image.fromarray((mc.hsv_to_rgb(h) * 255).round().astype(np.uint8)).save(dst, compression="tiff_lzw", dpi=(600, 600))
-    print(f"{os.path.basename(dst)}: {int(m.sum())} pixels recolored", flush=True)
+    h = mc.rgb_to_hsv(a); hue = h[..., 0] * 360; hue = np.where(hue < 15, hue + 360, hue); out = a.copy(); n = 0
+    for c, ((lo, hi), base) in SRCCOL.items():
+        m = (hue >= lo) & (hue <= hi) & (h[..., 1] > 0.04)
+        w = np.clip(h[..., 1] / mc.rgb_to_hsv(mc.to_rgb(base))[1], 0, 1)[..., None]
+        tgt = np.array(mc.to_rgb(NPG_PLUS[c]))
+        out[m] = (1 - w[m]) * 1.0 + w[m] * tgt; n += int(m.sum())
+    Image.fromarray((out * 255).round().astype(np.uint8)).save(dst, compression="tiff_lzw", dpi=(600, 600))
+    print(f"{os.path.basename(dst)}: {n} pixels recolored", flush=True)
 for i in [1, 2, 3, 4]:
     recolor(os.path.join(ROOT, "figures", f"2026-11-13_Fig{i}_revision.tiff"), os.path.join(OUT, f"Fig{i}.tiff"))
 
-COL = {"TCGA-BRCA": "#7B5EA7", "METABRIC": "#c20e86", "SCAN-B": "#A63D40"}
+COL = NPG
 MK = {"TCGA-BRCA": "o", "METABRIC": "s", "SCAN-B": "^"}; LS = {"TCGA-BRCA": "-", "METABRIC": "--", "SCAN-B": "-."}
 C3 = ["TCGA-BRCA", "METABRIC", "SCAN-B"]; GREYS = ["#2B2B2B", "#8C8C8C", "#D2D2D2"]
 def letter(ax, s): ax.text(-0.18, 1.02, s, transform=ax.transAxes, fontsize=10, fontweight="bold", va="bottom")

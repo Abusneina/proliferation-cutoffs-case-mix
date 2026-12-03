@@ -1,0 +1,13 @@
+{
+ "mode": "dryrun",
+ "seed": 2026120314,
+ "within_flag_rates": {
+  "METABRIC": 0.0187,
+  "SCAN-B": 0.0099,
+  "TCGA-BRCA": 0.0149
+ },
+ "size_small_to_large_flag_rate": 1.0,
+ "d1_false_alarm_ok": true,
+ "d1_detects_failing_split": true,
+ "d1_usable": true
+}

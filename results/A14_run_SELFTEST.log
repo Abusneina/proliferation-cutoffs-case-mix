@@ -1,0 +1,16 @@
+[    0.0s] Amendment 14 run, mode=SELF-TEST, seed=2026120314, reps within=8, reps natural=20, bootstrap=50
+[    0.0s] s34 SHA-256 56bfa28c9a153b31bfd37bbbd5db76493bc298589349478c87a9f871943890d8
+[    0.0s] s38 SHA-256 91ac09b6cfd0791913797140f66a11a6940d2b09ea288e6b747e8882448f6abc
+[    0.0s] python 3.13.18, numpy 2.5.3, pandas 3.0.5
+[    6.9s] D1a TCGA-BRCA: done
+[   14.2s] D1a METABRIC: done
+[   22.1s] D1a SCAN-B: done
+[   23.0s] D1b size_le20_vs_gt20 1to2: done
+[   24.8s] D1b size_le20_vs_gt20 2to1: done
+[   25.8s] D1b node_neg_vs_pos 1to2: done
+[   26.8s] D1b node_neg_vs_pos 2to1: done
+[   27.7s] D1b age_lt50_vs_ge50 1to2: done
+[   29.0s] D1b age_lt50_vs_ge50 2to1: done
+[   29.1s] D2: done
+[   29.1s] D1 within-cohort flag rates {'METABRIC': 0.05, 'SCAN-B': 0.07, 'TCGA-BRCA': 0.025} (rule <= 0.10: True); size small-to-large flag rate 0.05 (rule >= 0.80: False)
+[   29.1s] done
