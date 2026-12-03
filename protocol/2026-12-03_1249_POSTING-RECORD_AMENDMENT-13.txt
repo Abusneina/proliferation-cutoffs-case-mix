@@ -1,0 +1,7 @@
+POSTING RECORD  -  AMENDMENT 13
+Posted in OSF Storage of osf.io/cwkd9 on 2026-12-03 at 12:42 UTC+2 (OSF timestamps), sizes matching the local
+frozen files: 13,217 B (amendment), 862 B (freeze record), 26,584 B (script).
+Registered as osf.io/54ncq (Open-Ended Registration, public, no embargo) on 2026-12-03 at 12:48 UTC+2.
+Foreknowledge declared: "Authors have observed the data. The authors cannot certify meeting any of the levels
+above", consistent with the section "What has been looked at" of the frozen text.
+The registered run of code/s34_amendment13.py (SHA-256 56bfa28c...) starts after this record (12:49 UTC+2 or later).
